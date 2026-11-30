@@ -15,6 +15,32 @@
 - ✨ **AI 辅助**（可选）— 接入你自己的模型服务（兼容 OpenAI、Anthropic 等协议），实现 AI 问答、群消息总结、图片文字提取与语音转写，内置每日额度与用量统计；模型服务产生的外部费用由你自己的账号承担
 - 📊 **运行管理** — 机器人与连接管理、消息记录、数据备份、应用内公告与检查更新
 
+## 界面预览
+
+**控制台概览** — 应用内公告、机器人统计与渠道分布
+
+![控制台概览](assets/screenshots/console-overview.png)
+
+**群列表** — 多个群统一登记，按分类、标签与所属连接管理
+
+![群列表](assets/screenshots/group-list.png)
+
+**监控方案** — 关键词规则、处理方式与启停状态
+
+![监控方案](assets/screenshots/monitor-scheme.png)
+
+**群聊监控记录** — 监控统计与最近触发记录
+
+![群聊监控记录](assets/screenshots/monitor-logs.png)
+
+**问答词库** — 问答知识的分类、命中与发送统计
+
+![问答词库](assets/screenshots/faq-knowledge.png)
+
+**AI 服务设置** — 接入模型、按任务分配并设置每日 Token 额度
+
+![AI 服务设置](assets/screenshots/ai-service.png)
+
 ## 工作方式
 
 - **自托管**：程序运行在你自己的电脑或服务器上，群数据保存在本地，无需注册在线服务账号。

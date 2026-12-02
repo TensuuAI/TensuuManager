@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+docs/node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/.temp/
+
+# 本地维护说明（含内部信息，不随仓库发布）
+README.local.md
+
+# 本地环境与系统文件
+.env.local
+.env.*.local
+.DS_Store
+*Zone.Identifier

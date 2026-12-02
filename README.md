@@ -6,6 +6,11 @@
 
 当前处于**开发预览版**阶段：功能仍在持续开发与调整中，可能存在不稳定或变化。
 
+## 仓库内容
+
+- [`docs/`](./docs/index.md) — 产品手册正文与图片，网站 <https://help.tensuu.com/> 的内容来源。
+- [`skills/tensuu/`](./skills/tensuu/SKILL.md) — 可选的公开 Agent Skill，让 Agent 按统一流程协助管理群。
+
 ## 产品能力
 
 - 🛡️ **内容监控** — 关键词、消息频率、群文件等规则，配合警告、禁言等处置
@@ -59,6 +64,24 @@
 
 已安装的实例可在控制台的「公告管理」页检查更新。支持自动升级时，程序会下载并校验更新包；下载完成后可选择立即重启安装或稍后再安装。升级保留现有配置与数据，具体操作与失败处理见[应用公告与检查更新](https://help.tensuu.com/功能模块详解/29_公告管理.html)。
 
+## 让 Agent 协助管理（Agent Skill）
+
+安装这个 Skill 后，你可以直接告诉 Agent（如 Claude Code、Codex、ZCode）想怎么管理群，让它帮你配置功能、处理日常事务或排查问题。
+
+你可以让它做这些事，也可以按自己的目标直接描述：
+
+- 为一个新群准备欢迎、入群审核和广告治理。
+- 安排每周活动提醒，补上大家常问的问题。
+- 排查问答为什么不回复，修好后说明原因。
+- 查看最近的广告情况，把监控力度调到合适。
+- 整理一段时间内的群运营和处置记录。
+
+### 安装或更新 skill
+
+把下面这句话粘贴给你的 Agent：
+
+> 请从 https://github.com/TensuuAI/TensuuManager 获取 `skills/tensuu/`，按你当前客户端的 Skill 安装方式安装或更新天枢群管家 Skill，保留其他 Skill，如发现本地自定义修改则先询问我，并确认安装或更新结果。
+
 ## 文档
 
 完整使用手册：**<https://help.tensuu.com/>**
@@ -68,6 +91,8 @@
 - [结果判断与排障](https://help.tensuu.com/核心概念/结果判断与排障.html) — 分清「已保存 / 已触发 / 已生效」，出问题先查这里
 - [常见问题](https://help.tensuu.com/快速入门指南/常见问题.html)
 - [让 Agent 使用文档](https://help.tensuu.com/Agent使用/让Agent使用文档.html) — 用 llms.txt 与逐页 Markdown 让 AI Agent 协助你使用群管家
+
+手册源码在本仓库 `docs/`，本地入口为 `docs/index.md`，图片在 `docs/public/img/`。下载完整仓库后可以离线阅读 Markdown；正文里以 `/img/` 开头的图片路径，对应仓库的 `docs/public/img/`。只安装 Agent Skill、没有下载完整仓库时，读线上 <https://help.tensuu.com/llms.txt> 即可。
 
 ## 反馈与交流
 
@@ -83,4 +108,4 @@
 
 - 当前所有版本均为**开发预览版**，最新版本以 [Releases](https://github.com/TensuuAI/TensuuManager/releases) 为准，各版本变化见对应的 Release Notes。
 - 发布包当前仅覆盖 Windows x64 平台。
-- 本仓库用于产品介绍与版本发布，不包含产品源代码。
+- 本仓库承载产品介绍、产品手册、Agent skill 与版本发布，不包含产品程序源代码。

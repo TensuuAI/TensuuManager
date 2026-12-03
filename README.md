@@ -6,10 +6,11 @@
 
 当前处于**开发预览版**阶段：功能仍在持续开发与调整中，可能存在不稳定或变化。
 
-## 仓库内容
+## 接入架构
 
-- [`docs/`](./docs/index.md) — 产品手册正文与图片，网站 <https://help.tensuu.com/> 的内容来源。
-- [`skills/tensuu/`](./skills/tensuu/SKILL.md) — 可选的公开 Agent Skill，让 Agent 按统一流程协助管理群。
+下图展示经协议网关接入与平台原生直连两条路径，以及它们如何汇入统一接入层与社群治理核心。当前版本支持 OneBot v11 / v12；图中的 Satori、平台原生接入及论坛、直播等领域为后续扩展方向。
+
+![天枢群管家接入架构：协议网关与平台原生直连汇入统一接入层和社群治理核心](assets/access-architecture.png)
 
 ## 产品能力
 
@@ -50,19 +51,56 @@
 
 - **自托管**：程序运行在你自己的电脑或服务器上，群数据保存在本地，无需注册在线服务账号。
 - **单程序部署**：发布包内是单个 `datahub.exe`，控制台网页与默认配置已内嵌，内置 SQLite 存储，无需另装数据库。
-- **机器人接入**：机器人账号与 OneBot 实现端（如 NapCat）由你自行准备并登录；天枢群管家通过 OneBot v11 / v12 与它通信，支持正向 / 反向 WebSocket 与 HTTP Webhook。
+- **机器人接入**：机器人账号与 OneBot 实现端（如 NapCat）由你自行准备并登录；天枢群管家通过 OneBot v11 / v12 与它通信，支持正向 / 反向 WebSocket 与 HTTP Webhook。没有现成的登录方案时，可在[获取与安装](#获取与安装)选择协议网关接入 QQ 官方机器人。
 - **Web 控制台**：启动后在浏览器打开 `http://127.0.0.1:6801/web/`（API 默认端口 6800），完成机器人、规则与 AI 的全部配置。
 - **多机器人托管**：多个机器人可同时在线服务同一群组，按权重分摊处理。
 
 > ⚠️ **安全提示**：控制台当前没有登录密码与账号体系，能打开网页即可操作全部功能。请只部署在可信的本机或内网，不要把上述端口开放到公网；确需远程访问时，请自行加装带访问控制的反向代理。
 
+## 仓库内容
+
+- [`docs/`](./docs/index.md) — 产品手册正文与图片，网站 <https://help.tensuu.com/> 的内容来源。
+- [`skills/tensuu/`](./skills/tensuu/SKILL.md) — 公开 Agent Skill，推荐通过 Agent + 本 Skill 安装、配置和日常管理群管家，控制台仍可手动操作。
+
 ## 获取与安装
+
+推荐通过 Agent + 本 Skill 完成安装、配置和日常管理，控制台仍可手动操作；下面先从安装 Agent Skill 开始。
+
+### 让 Agent 安装（推荐）
+
+第一步，把这句话粘贴给你的 Agent：
+
+> 请从 https://github.com/TensuuAI/TensuuManager 获取 `skills/tensuu/`，按你当前客户端的 Skill 安装方式安装或更新天枢群管家 Skill，保留其他 Skill，如发现本地自定义修改则先询问我，并确认安装或更新结果。
+
+第二步，对装好 Skill 的 Agent 说出目标，例如：
+
+> 帮我把天枢群管家安装到 `D:\tensuu\`。
+
+位置由你给定时直接按给定位置安装，未指定才与你确认；从官方 Releases 下载并校验发布包，启动后验证接口可达，不会覆盖已有安装和数据。
+
+### 手动安装
 
 1. 到 [Releases](https://github.com/TensuuAI/TensuuManager/releases) 下载最新发布包（当前仅提供 Windows 64 位）。
 2. 按[首次使用：安装并启动](https://help.tensuu.com/快速入门指南/首次使用.html)放到目标位置、启动并核对安全边界。
 3. 按[连接机器人](https://help.tensuu.com/快速入门指南/连接机器人.html)接入 OneBot 实现端并同步群，再按[完成第一次配置](https://help.tensuu.com/快速入门指南/完成第一次配置.html)启用第一批功能。
 
 已安装的实例可在控制台的「公告管理」页检查更新。支持自动升级时，程序会下载并校验更新包；下载完成后可选择立即重启安装或稍后再安装。升级保留现有配置与数据，具体操作与失败处理见[应用公告与检查更新](https://help.tensuu.com/功能模块详解/29_公告管理.html)。
+
+### 没有现成的机器人账号登录方案？
+
+群管家通过 OneBot 协议与机器人账号通信，账号登录由 OneBot 实现端完成。已经在用 NapCat、LLBot、SnowLuma 等个人号实现端的，按[连接机器人](https://help.tensuu.com/快速入门指南/连接机器人.html)接入即可。没有现成登录方案时，可以让 Agent 下载部署一个协议网关，配合 QQ 官方机器人使用。下表按常见场景列出可选项，是否部署、部署哪个由你决定。
+
+| 网关 | 协议 | 适合谁 |
+| --- | --- | --- |
+| [Gensokyo-NewQQ](https://github.com/Te-River/Gensokyo-NewQQ) | OneBot v11 | 只接 QQ 官方机器人的首选：部署轻量、功能较全，对官方接口持续适配 |
+| [OneBots](https://github.com/lc-cn/onebots) | OneBot v11 / v12 / Satori | 以后还想接 Telegram、Discord 等多平台的首选 |
+| [qbob](https://github.com/Loping151/qbob) | OneBot v11 | 一个服务统一配置、管理多个 QQ 官方机器人 |
+| [Gensokyo-v2](https://github.com/StarHanami/Gensokyo-v2) | OneBot v11 | 进阶备选，其他网关不满足特定群管理、富媒体消息或兼容需求时可以尝试 |
+| [Gensokyo](https://github.com/Hoshinonyaruko/Gensokyo) | OneBot v11 | 历史版本，已稳定运行的继续用，新装优先 Gensokyo-NewQQ |
+
+拿不定时，只接 QQ 官方机器人选 Gensokyo-NewQQ，要多平台选 OneBots，要多机器人选 qbob，有特殊需求再试 Gensokyo-v2，老环境不迁移继续用 Gensokyo。各网关的能力以各自官方仓库的当前说明为准，不代表天枢群管家对它们的兼容承诺；群管家当前支持 OneBot v11 / v12，不支持 Satori，接入用网关的 OneBot v11 / v12 出口。QQ 官方机器人与个人号在能力上有差异，以腾讯开放平台的说明为准。
+
+选定后告诉 Agent 用哪个网关，它会读该网关的官方文档准备依赖、下载与配置；QQ 开放平台的注册、创建机器人、扫码验证需要你本人完成，AppID、Token、AppSecret 等凭据保存在网关本地，不要贴进对话。
 
 ## 让 Agent 协助管理（Agent Skill）
 
@@ -78,9 +116,7 @@
 
 ### 安装或更新 skill
 
-把下面这句话粘贴给你的 Agent：
-
-> 请从 https://github.com/TensuuAI/TensuuManager 获取 `skills/tensuu/`，按你当前客户端的 Skill 安装方式安装或更新天枢群管家 Skill，保留其他 Skill，如发现本地自定义修改则先询问我，并确认安装或更新结果。
+安装语句见[获取与安装](#获取与安装)的「让 Agent 安装」；已装过的实例可直接说「更新天枢群管家 Skill」。
 
 ## 文档
 
